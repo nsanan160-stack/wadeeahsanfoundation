@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Volunteers: Publicly readable, admin writes
+    match /volunteers/{volunteerId} {
+      allow read: if true;
+      allow write: if isSignedIn(); // Simplified for now, can be hardened later
+    }
+
+    // Financials: Publicly readable for transparency
+    match /financials/{recordId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Collaborations: Publicly readable
+    match /collaborations/{collabId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Appeals: Publicly readable
+    match /appeals/{appealId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+  }
+}

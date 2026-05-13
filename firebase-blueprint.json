@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "volunteer": {
+      "title": "Volunteer",
+      "description": "Information about foundation volunteers",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["name", "role", "email"]
+    },
+    "financialRecord": {
+      "title": "Financial Record",
+      "description": "Records of income and expenses",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" },
+        "recipient": { "type": "string" }
+      },
+      "required": ["type", "amount", "date", "description"]
+    },
+    "collaboration": {
+      "title": "Collaboration",
+      "description": "Institutional partners",
+      "type": "object",
+      "properties": {
+        "instituteName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "partnersSince": { "type": "string", "format": "date-time" }
+      },
+      "required": ["instituteName", "description"]
+    },
+    "appeal": {
+      "title": "Donation Appeal",
+      "description": "Active donation campaigns",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "goalAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "description": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "imageUrl": { "type": "string" },
+        "videoUrl": { "type": "string" }
+      },
+      "required": ["title", "goalAmount", "currentAmount", "description"]
+    }
+  },
+  "firestore": {
+    "/volunteers/{volunteerId}": {
+      "schema": "volunteer",
+      "description": "Collection of volunteer profiles"
+    },
+    "/financials/{recordId}": {
+      "schema": "financialRecord",
+      "description": "Transparency records for money usage"
+    },
+    "/collaborations/{collabId}": {
+      "schema": "collaboration",
+      "description": "List of collaborating institutes"
+    },
+    "/appeals/{appealId}": {
+      "schema": "appeal",
+      "description": "Current donation appeals"
+    }
+  }
+}

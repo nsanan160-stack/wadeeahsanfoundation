@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 dark:bg-black/20 backdrop-blur-2xl border border-black/5 dark:border-white/10;
+  }
+  
+  .glass-light {
+    @apply bg-white/60 dark:bg-black/40 backdrop-blur-2xl border border-black/5 dark:border-white/10 shadow-sm;
+  }
+  
+  .glass-dark {
+    @apply bg-black/80 dark:bg-black/90 backdrop-blur-3xl border border-white/10 shadow-2xl;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@layer base {
+  * {
+    @apply transition-colors duration-500;
+  }
+}
+
+body {
+  @apply bg-white dark:bg-[#050505] text-black dark:text-white selection:bg-black dark:selection:bg-white selection:text-white dark:selection:text-black antialiased overflow-x-hidden;
+}
+
+.urdu {
+  @apply font-urdu leading-relaxed text-right;
+  direction: rtl;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-black/20 dark:bg-white/20 rounded-full hover:bg-black/40 dark:hover:bg-white/40 transition-colors;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Wadee’Ah Foundation",
+  "description": "A modern platform for Wadee’Ah Foundation, representing SMC Batch 30, featuring volunteer management, financial transparency (Khpal Kor Foundation support), and donation appeals.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

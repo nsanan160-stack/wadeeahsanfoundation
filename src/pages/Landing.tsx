@@ -31,7 +31,7 @@ export default function Landing() {
     const updateStats = () => {
       // Volunteers
       const vSaved = localStorage.getItem('wadeeah_volunteers');
-      const vCount = vSaved ? JSON.parse(vSaved).length : 2;
+      const vCount = vSaved ? JSON.parse(vSaved).length : 0;
       setVolunteersCount(vCount);
 
       // Financials
@@ -43,13 +43,13 @@ export default function Landing() {
         setTotalDonated(expense);
         setReserves(income - expense);
       } else {
-        setTotalDonated(270000);
-        setReserves(580000);
+        setTotalDonated(0);
+        setReserves(0);
       }
 
       // Appeals
       const aSaved = localStorage.getItem('wadeeah_appeals');
-      const aCount = aSaved ? JSON.parse(aSaved).length : 2;
+      const aCount = aSaved ? JSON.parse(aSaved).length : 0;
       setActiveAppeals(aCount);
     };
 
@@ -161,6 +161,48 @@ export default function Landing() {
         {/* 3D Floating Elements Simulation */}
         <div className="absolute top-20 right-0 w-32 h-32 glass rounded-3xl rotate-12 blur-sm hidden lg:block animate-bounce-slow border border-black/5 dark:border-white/10" />
         <div className="absolute bottom-20 left-0 w-24 h-24 glass rounded-full -rotate-12 blur-md hidden lg:block animate-pulse border border-black/5 dark:border-white/10" />
+      </section>
+
+      {/* Quranic Ayah Section */}
+      <section className="max-w-4xl mx-auto px-6 py-20 text-center relative">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="relative group"
+        >
+          {/* Decorative Elements */}
+          <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-6xl text-black/5 dark:text-white/5 font-serif select-none group-hover:scale-110 transition-transform duration-1000">
+            ﷽
+          </div>
+          
+          <div className="glass p-12 md:p-20 rounded-[60px] border border-black/5 dark:border-white/10 relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-black/5 dark:bg-white/5 rounded-full blur-[80px] -mr-32 -mt-32" />
+            
+            <div className="relative z-10">
+              <h2 className="font-display font-bold text-3xl md:text-5xl mb-8 text-black/80 dark:text-white/90 leading-relaxed transition-all">
+                وَيَسْأَلُونَكَ عَنِ الْيَتَامَىٰ ۖ قُلْ إِصْلَاحٌ لَّهُمْ خَيْرٌ ۖ
+              </h2>
+              
+              <p className="text-lg md:text-xl text-black/50 dark:text-white/40 italic mb-8 max-w-2xl mx-auto leading-relaxed">
+                "And they ask you about orphans. Say, 'Improvement for them is best...'"
+              </p>
+
+              <div className="urdu text-2xl md:text-3xl text-black/70 dark:text-white/60 mb-8 leading-relaxed">
+                "اور وہ آپ سے یتیموں کے بارے میں دریافت کرتے ہیں۔ کہہ دیجیے: ان (کے حالات) کی اصلاح کرنا ہی بہتر ہے..."
+              </div>
+
+              <div className="flex items-center justify-center gap-4">
+                <div className="h-[1px] w-12 bg-black/10 dark:bg-white/10" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-black/30 dark:text-white/20">
+                  Surah Al-Baqarah (2:220)
+                </span>
+                <div className="h-[1px] w-12 bg-black/10 dark:bg-white/10" />
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* Stats Section */}

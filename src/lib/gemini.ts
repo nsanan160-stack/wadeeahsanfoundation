@@ -3,7 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function askFoundationAI(query: string, foundationInfo: any) {
-  const model = "gemini-3-flash-preview";
+  const model = "gemini-2.0-flash";
   const systemInstruction = `
     You are the Wadee’Ah Foundation Assistant. 
     The foundation is represented by SMC Batch 30.
